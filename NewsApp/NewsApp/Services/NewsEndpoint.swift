@@ -11,7 +11,7 @@ enum NewsEndpoint {
     case topHeadlines(category: NewsCategory?, page: Int)
     case search(query: String, page: Int)
     
-    static let pageSize = 20
+    static let pageSize = 10
     
     private var path: String {
         switch self {

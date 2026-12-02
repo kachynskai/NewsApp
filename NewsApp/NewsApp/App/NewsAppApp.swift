@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct NewsAppApp: App {
+    
+    @State private var dependencies = AppDependencies()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootTabView(dependencies: dependencies)
         }
     }
 }

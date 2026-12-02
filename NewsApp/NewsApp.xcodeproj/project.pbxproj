@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		84BB9E8930C0790200EAE8B1 /* FavoriteArticle+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BB9E8730C0790200EAE8B1 /* FavoriteArticle+CoreDataClass.swift */; };
+		84BB9E8A30C0790200EAE8B1 /* FavoriteArticle+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BB9E8830C0790200EAE8B1 /* FavoriteArticle+CoreDataProperties.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		84E419F930BDF2E300EA48AD /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -20,6 +25,8 @@
 		84205E4930BF2F8100F44802 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		84205E4A30BF2F8100F44802 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 		84205E4B30BF2F8100F44802 /* Secrets.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.example.xcconfig; sourceTree = "<group>"; };
+		84BB9E8730C0790200EAE8B1 /* FavoriteArticle+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FavoriteArticle+CoreDataClass.swift"; path = "NewsApp/Persistence/FavoriteArticle+CoreDataClass.swift"; sourceTree = "<group>"; };
+		84BB9E8830C0790200EAE8B1 /* FavoriteArticle+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FavoriteArticle+CoreDataProperties.swift"; path = "NewsApp/Persistence/FavoriteArticle+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		84E419ED30BDF2DB00EA48AD /* NewsApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NewsApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		84E419F830BDF2E300EA48AD /* NewsAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NewsAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -82,6 +89,8 @@
 		84E419E430BDF2DB00EA48AD = {
 			isa = PBXGroup;
 			children = (
+				84BB9E8730C0790200EAE8B1 /* FavoriteArticle+CoreDataClass.swift */,
+				84BB9E8830C0790200EAE8B1 /* FavoriteArticle+CoreDataProperties.swift */,
 				84E419EF30BDF2DB00EA48AD /* NewsApp */,
 				84E419FB30BDF2E300EA48AD /* NewsAppTests */,
 				84205E4C30BF2F8100F44802 /* Config */,
@@ -207,6 +216,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				84BB9E8930C0790200EAE8B1 /* FavoriteArticle+CoreDataClass.swift in Sources */,
+				84BB9E8A30C0790200EAE8B1 /* FavoriteArticle+CoreDataProperties.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -30,7 +30,6 @@ final class NewsAPIClient {
         }
         
         guard (200..<300).contains(httpResponse.statusCode) else {
-            // UA: try? — якщо тіло помилки не розпізналося, все одно повертаємо статус-код.
             let apiError = try? decoder.decode(APIErrorDTO.self, from: data)
             throw NetworkError.server(statusCode: httpResponse.statusCode,
                                       message: apiError?.message)

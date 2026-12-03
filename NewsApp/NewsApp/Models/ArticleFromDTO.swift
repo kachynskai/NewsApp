@@ -13,6 +13,8 @@ extension Article {
     // no valid URL, no title, an unparsable date, or a "[Removed]" placeholder.
     init?(dto: ArticleDTO) {
         guard let url = dto.url.flatMap({URL(string: $0)}),
+              //SFSafariViewController accepts only http or https URL
+              ["http", "https"].contains(url.scheme?.lowercased()),
               let rawTitle = Self.cleaned(dto.title),
               rawTitle != Self.removedPlaceholder,
               let publishedAt = dto.publishedAt.flatMap({Self.parseDate($0)})

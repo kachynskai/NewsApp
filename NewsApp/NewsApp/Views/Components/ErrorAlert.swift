@@ -8,8 +8,8 @@
 import SwiftUI
 
 extension View {
-    // .alert needs a Bool binding; this derives it from an optional message
-    // and clears the message when the alert is dismissed.
+    // .alert wants a Bool binding, this derives it from an optional message
+    // and clears the message once the alert is dismissed
     func errorAlert(message: Binding<String?>) -> some View {
         alert(
             "Error",

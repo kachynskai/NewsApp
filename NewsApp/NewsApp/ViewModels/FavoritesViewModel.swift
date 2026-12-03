@@ -11,11 +11,12 @@ import Foundation
 @Observable
 final class FavoritesViewModel {
     private(set) var articles: [Article] = []
-    // Distinguishes "not loaded yet" from "loaded and empty" for the empty state.
+    // tells "not loaded yet" apart from "loaded and empty" for the empty state
     private(set) var hasLoaded = false
     var errorMessage: String?
 
     private var hasMorePages = false
+    // separate from NewsEndpoint.pageSize: this one is about the local database
     private static let pageSize = 10
 
     private let favoritesStore: FavoritesStore
@@ -24,8 +25,8 @@ final class FavoritesViewModel {
         self.favoritesStore = favoritesStore
     }
 
-    // Re-reads from the database. Keeps as many rows as are already shown,
-    // so returning to the tab doesn't collapse a list the user has scrolled.
+    // re-reads the database, keeping as many rows as are already shown,
+    // so coming back to the tab doesn't collapse a scrolled list
     func reload() {
         load(offset: 0, limit: max(Self.pageSize, articles.count), replacing: true)
     }
@@ -44,8 +45,8 @@ final class FavoritesViewModel {
         }
     }
 
-    // Swipe-to-delete hands over row positions; resolve them to articles first,
-    // because removing one shifts the positions of the rest.
+    // swipe to delete hands over row positions, turn them into articles first,
+    // because removing one shifts the positions of the rest
     func remove(atOffsets offsets: IndexSet) {
         let articlesToRemove = offsets.map { articles[$0] }
         articlesToRemove.forEach { remove($0) }
@@ -55,7 +56,7 @@ final class FavoritesViewModel {
         do {
             let page = try favoritesStore.fetchPage(offset: offset, limit: limit)
             articles = replacing ? page : articles + page
-            // A full page means more rows may follow; a short one means the end.
+            // a full page means there may be more, a short one means the end
             hasMorePages = page.count == limit
         } catch {
             errorMessage = "Couldn't load favorites. Please try again."

@@ -7,8 +7,8 @@
 
 import Foundation
 
-//model used by views and VM, required fields are non-optional
-//so incomplete articles will not be displayed on UI
+// app model used by views, view models and persistence
+// required fields are non-optional, so incomplete articles never reach the UI
 struct Article: Identifiable {
     let url: URL
     let title: String
@@ -18,6 +18,6 @@ struct Article: Identifiable {
     let imageURL: URL?
     let publishedAt: Date
     
-    //NewsAPI has no article ids but the URL is unique
+    // NewsAPI has no article ids, but the url is unique and also works as the favorites key
     var id: URL { url }
 }

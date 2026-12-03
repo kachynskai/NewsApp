@@ -12,8 +12,7 @@ struct RootTabView: View {
 
     var body: some View {
         TabView {
-            // Each tab owns its NavigationStack, so every tab keeps its own
-            // navigation history when the user switches between them.
+            // each tab owns its NavigationStack, so switching tabs keeps every tab's own history
             NavigationStack {
                 HomeView(viewModel: NewsFeedViewModel(
                     service: dependencies.newsService,

@@ -7,12 +7,15 @@
 
 import Foundation
 
+// thin transport layer: builds the request, checks the status, decodes DTOs
+// knows nothing about Article or the UI
 final class NewsAPIClient {
-    
+
     private let apiKey: String?
     private let session: URLSession
     private let decoder = JSONDecoder()
     
+    // session is injectable, so the client can be tested with stubbed responses
     init(apiKey: String?, session: URLSession = .shared) {
         self.apiKey = apiKey
         self.session = session
@@ -23,6 +26,8 @@ final class NewsAPIClient {
         
         let request = try endpoint.makeRequest(apiKey: apiKey)
         
+        // offline, timeout and cancellation errors go up as is,
+        // so a cancelled search isn't shown to the user as a failure
         let (data, response) = try await session.data(for: request)
 
         guard let httpResponse = response as? HTTPURLResponse else {
@@ -30,6 +35,7 @@ final class NewsAPIClient {
         }
         
         guard (200..<300).contains(httpResponse.statusCode) else {
+            // try? because the status code alone is still worth reporting
             let apiError = try? decoder.decode(APIErrorDTO.self, from: data)
             throw NetworkError.server(statusCode: httpResponse.statusCode,
                                       message: apiError?.message)
@@ -40,7 +46,5 @@ final class NewsAPIClient {
         } catch {
             throw NetworkError.decoding
         }
-
     }
-    
 }

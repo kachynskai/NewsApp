@@ -8,6 +8,7 @@
 import SafariServices
 import SwiftUI
 
+// SwiftUI has no Safari view of its own, this bridges the UIKit controller
 struct SafariView: UIViewControllerRepresentable {
     let url: URL
 

@@ -7,9 +7,10 @@
 
 import SwiftUI
 
-// List UI shared by Home and Categories: loading, empty and error states,
-// pagination, pull to refresh, and opening an article in Safari.
+// list UI shared by Home and Categories: loading, empty and error states,
+// pagination, pull to refresh and opening an article in Safari
 struct NewsFeedView: View {
+    // @Bindable because the parent screen owns the view model, this view only needs bindings
     @Bindable var viewModel: NewsFeedViewModel
     let emptyTitle: String
     let emptyDescription: String

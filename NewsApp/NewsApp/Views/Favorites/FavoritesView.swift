@@ -19,7 +19,7 @@ struct FavoritesView: View {
         content
             .navigationTitle("Favorites")
             .navigationBarTitleDisplayMode(.inline)
-            // Articles may have been saved on other tabs since the last visit.
+            // stuff could've been saved on other tabs since the last visit
             .onAppear {
                 viewModel.reload()
             }

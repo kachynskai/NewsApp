@@ -7,6 +7,7 @@
 
 import Foundation
 
+// turns any service error into text the user can act on, shared by all screens
 enum ErrorMessage {
     static func text(for error: Error) -> String {
         switch error {

@@ -7,11 +7,8 @@
 
 import Foundation
 
-/*
-Replicates the JSON structure from the NewsAPI. All fields are optional because
-the documentation does not guarantee the presence of any of them except status
-*/
-
+// mirrors the NewsAPI json one to one, everything except status is optional
+// because the docs don't guarantee any field, deciding what's usable is the mapper's job
 struct NewsResponseDTO: Decodable {
     let status: String
     let totalResults: Int?

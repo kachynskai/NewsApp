@@ -7,8 +7,8 @@
 
 import Foundation
 
-// Custom error format in the News API
-
+// NewsAPI's own error body that comes with 4xx/5xx codes,
+// decoding it lets us show the server's message instead of a generic one
 struct APIErrorDTO: Decodable {
     let status: String
     let code: String?

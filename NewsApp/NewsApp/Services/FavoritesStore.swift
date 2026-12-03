@@ -7,9 +7,11 @@
 
 import Foundation
 
+// single source of truth for favorites across tabs, so a bookmark set
+// on one tab shows up on the others right away
 @MainActor
 @Observable
-final class FavoritesStore{
+final class FavoritesStore {
     
     private(set) var savedURLs: Set<URL> = []
     
@@ -17,6 +19,7 @@ final class FavoritesStore{
     
     init(repository: FavoritesRepositoryProtocol) {
         self.repository = repository
+        // a failed read just starts empty, saving later will report the error
         savedURLs = (try? repository.fetchSavedURLs()) ?? []
     }
     
@@ -32,6 +35,8 @@ final class FavoritesStore{
         }
     }
     
+    // the set changes only after the database write succeeds,
+    // so the UI never shows something that wasn't saved
     func add(_ article: Article) throws {
         try repository.save(article)
         savedURLs.insert(article.url)

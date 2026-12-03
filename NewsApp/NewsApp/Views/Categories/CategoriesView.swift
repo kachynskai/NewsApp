@@ -51,8 +51,6 @@ struct CategoriesView: View {
                 .font(.subheadline.weight(.medium))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
-                // systemBackground flips with the theme: white on plum in light mode,
-                // black on light plum in dark mode, so the text stays readable in both
                 .foregroundStyle(isSelected ? Color(.systemBackground) : Color.primary)
                 .background(isSelected ? Color.accentColor : Color.accentColor.opacity(0.12),
                             in: Capsule())

@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct HomeView: View {
+    // the view owns its view model, @State keeps it alive across re-renders
     @State private var viewModel: NewsFeedViewModel
 
     init(viewModel: NewsFeedViewModel) {

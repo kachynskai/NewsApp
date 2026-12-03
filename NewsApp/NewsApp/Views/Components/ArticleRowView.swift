@@ -12,7 +12,6 @@ struct ArticleRowView: View {
     let isFavorite: Bool
     let onToggleFavorite: () -> Void
 
-    // grows with dynamic type, so the image keeps up with bigger text
     @ScaledMetric(relativeTo: .headline) private var thumbnailSize: CGFloat = 88
 
     var body: some View {
@@ -39,7 +38,6 @@ struct ArticleRowView: View {
             Button(action: onToggleFavorite) {
                 Image(systemName: isFavorite ? "bookmark.fill" : "bookmark")
                     .font(.title3)
-                    // 44pt is apple's minimum comfortable tap target
                     .frame(width: 44, height: 44)
             }
             // without it tapping anywhere in a list row would trigger the button
@@ -51,7 +49,6 @@ struct ArticleRowView: View {
         .contentShape(Rectangle())
     }
 
-    // same "source • time" line as in the reddit app
     private var metadata: some View {
         HStack(spacing: 4) {
             Text(article.sourceName)
@@ -72,7 +69,6 @@ struct ArticleRowView: View {
                     .resizable()
                     .scaledToFill()
             } else {
-                // same placeholder while loading, on failure, or when there's no image at all
                 Color.accentColor.opacity(0.08)
                     .overlay {
                         Image(systemName: "newspaper")

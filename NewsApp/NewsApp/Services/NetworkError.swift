@@ -7,6 +7,8 @@
 
 import Foundation
 
+// Equatable so tests can check the exact case
+// URLSession errors aren't wrapped here, callers need to tell a cancelled request apart
 enum NetworkError: Error, Equatable {
     case missingAPIKey
     case invalidURL

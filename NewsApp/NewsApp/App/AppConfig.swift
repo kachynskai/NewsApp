@@ -7,10 +7,10 @@
 
 import Foundation
 
-// Reads values injected at build time
+// reads values injected at build time: xcconfig → Info.plist → Bundle
 enum AppConfig {
     
-    // Returns nil instead of crashing so a missing key surfaces as a regular error
+    // nil instead of a crash, so a missing key shows up as a normal error on screen
     static let newsAPIKey: String? = {
         guard let key = Bundle.main.object(forInfoDictionaryKey: "NewsAPIKey") as? String,
               !key.isEmpty, key != "YOUR_API_KEY_HERE"

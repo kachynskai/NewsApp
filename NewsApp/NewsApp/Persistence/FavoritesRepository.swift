@@ -8,7 +8,7 @@
 import Foundation
 import CoreData
 
-//for testing logic without CoreData
+// storage boundary, FavoritesStore depends on this so it can be tested without Core Data
 protocol FavoritesRepositoryProtocol {
     
     func fetchPage(offset: Int, limit: Int) throws -> [Article]
@@ -27,9 +27,10 @@ final class FavoritesRepository: FavoritesRepositoryProtocol {
     }
     
     func fetchPage(offset: Int, limit: Int) throws -> [Article] {
-        
+        // explicit type, otherwise fetchRequest() is ambiguous with the NSManagedObject one
         let request: NSFetchRequest<FavoriteArticle> = FavoriteArticle.fetchRequest()
         
+        // most recently saved first
         request.sortDescriptors = [NSSortDescriptor(keyPath: \FavoriteArticle.savedAt, ascending: false)]
         request.fetchOffset = offset
         request.fetchLimit = limit
@@ -48,8 +49,8 @@ final class FavoritesRepository: FavoritesRepositoryProtocol {
         
     }
     
+    // find or create: saving the same url again updates the existing row
     func save(_ article: Article) throws {
-        
         let object = try existingObject(for: article.url) ?? FavoriteArticle(context: context)
         
         object.update(from: article)
@@ -76,8 +77,9 @@ final class FavoritesRepository: FavoritesRepositoryProtocol {
         return try context.fetch(request).first
     }
     
+    // a failed save leaves dirty changes in the context, rolling back keeps
+    // memory in sync with what's actually on disk
     private func saveContext() throws {
-        
         do {
             try context.save()
         } catch {

@@ -12,25 +12,37 @@ struct RootTabView: View {
 
     var body: some View {
         TabView {
-            //every tab keeps its own navigation history via own NavigationStack
+            // Each tab owns its NavigationStack, so every tab keeps its own
+            // navigation history when the user switches between them.
             NavigationStack {
-                HomeView()
+                HomeView(viewModel: NewsFeedViewModel(
+                    service: dependencies.newsService,
+                    favoritesStore: dependencies.favoritesStore
+                ))
             }
-            .tabItem { Label("Home", systemImage: "house") }
+            .tabItem {
+                Label("Home", systemImage: "house")
+            }
 
             NavigationStack {
-                CategoriesView()
+                CategoriesView(viewModel: NewsFeedViewModel(
+                    service: dependencies.newsService,
+                    favoritesStore: dependencies.favoritesStore,
+                    category: .business
+                ))
             }
-            .tabItem { Label("Categories", systemImage: "square.grid.2x2") }
+            .tabItem {
+                Label("Categories", systemImage: "square.grid.2x2")
+            }
 
             NavigationStack {
-                FavoritesView()
+                FavoritesView(viewModel: FavoritesViewModel(
+                    favoritesStore: dependencies.favoritesStore
+                ))
             }
-            .tabItem { Label("Favorites", systemImage: "bookmark") }
+            .tabItem {
+                Label("Favorites", systemImage: "bookmark")
+            }
         }
     }
-}
-
-#Preview {
-    RootTabView(dependencies: AppDependencies(inMemory: true))
 }

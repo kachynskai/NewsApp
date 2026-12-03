@@ -11,4 +11,6 @@ enum NewsCategory: String, CaseIterable, Identifiable{
     case business, entertainment, general, health, science, sports, technology
     
     var id: String { rawValue }
+    
+    var title: String { rawValue.capitalized }
 }
